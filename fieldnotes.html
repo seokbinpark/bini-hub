@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마케팅 연습장 · 시안 비교 실습</title>
+<meta name="description" content="광고 시안 두 개를 비교하며 클릭률을 익히는 디자이너용 실습.">
+<link rel="icon" href="fieldnotes-icon.png">
+<link rel="license" href="pretendard-ofl.txt">
+<style>
+@font-face{font-family:Pretendard;src:url(pretendard-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#262627;font:400 1rem/1.6 Pretendard,sans-serif;word-break:keep-all}main,header,footer{width:min(42rem,calc(100% - 2.5rem));margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid #ccc}header span{display:flex;align-items:center;gap:.55rem}header img{width:1.6rem;height:1.6rem}a{color:inherit;text-underline-offset:.25em}main{padding:clamp(2.5rem,8vw,5rem) 0}h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.13;letter-spacing:.01em;margin:0 0 1rem}h2{font-size:1.35rem;margin:.8rem 0}p{margin:.5rem 0}.label,footer{color:#5d5d61;font-size:.92rem}section{margin-top:2.8rem;border-top:1px solid #aaa;padding-top:1rem}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{text-align:right;padding:.65rem;border-bottom:1px solid #ddd;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}fieldset{border:0;margin:1.4rem 0 0;padding:0}legend{margin-bottom:.6rem}button{background:transparent;color:inherit;border:1px solid #888;border-radius:2rem;padding:.5rem 1.4rem;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#282828;color:white}button:focus-visible,a:focus-visible{outline:2px solid #454545;outline-offset:3px}output{display:block;margin:.9rem 0;min-height:3rem}footer{border:0;border-top:1px solid #ccc;align-items:flex-start}
+</style>
+</head>
+<body>
+<header><span><img src="fieldnotes-icon.png" alt="">Fieldnotes</span><a href="index.html#projects">허브로 돌아가기</a></header>
+<main>
+<p class="label">그래픽 디자이너를 위한 학습 미리보기</p>
+<h1>마케팅 연습장</h1>
+<p>같은 제품의 광고 시안 두 개를 집행했어요. 어느 쪽이 본 사람의 클릭을 더 잘 이끌었을까요?</p>
+<section aria-labelledby="trial"><h2 id="trial">시안 비교 · 클릭률</h2>
+<p>클릭률은 광고가 100번 보였을 때 평균 몇 번 클릭됐는지를 나타내요.</p>
+<table><thead><tr><th scope="col">시안</th><th scope="col">노출</th><th scope="col">클릭</th></tr></thead><tbody>
+<tr><th scope="row">시안 A</th><td>1,000회</td><td>40회</td></tr>
+<tr><th scope="row">시안 B</th><td>3,000회</td><td>60회</td></tr>
+</tbody></table>
+<fieldset><legend>클릭률이 더 높은 시안은?</legend>
+<button type="button" data-choice="A" aria-pressed="false">시안 A</button> <button type="button" data-choice="B" aria-pressed="false">시안 B</button></fieldset>
+<output aria-live="polite" id="answer"></output>
+<details><summary>계산 방법 보기</summary><p>클릭 수 ÷ 노출 수 × 100 = 클릭률(%)</p></details>
+</section>
+</main><footer><span>전체 과정 15편 · 45단계</span><span>계정 학습은 배포 준비 중</span></footer>
+<script>
+const choices = document.querySelectorAll('[data-choice]');
+for (const button of choices) {
+  button.addEventListener('click', () => {
+    for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+    document.getElementById('answer').textContent = button.dataset.choice === 'A'
+      ? '맞아요. A는 40 ÷ 1,000 = 4%, B는 60 ÷ 3,000 = 2%예요. 같은 횟수로 보여 줬을 때 A의 클릭률이 두 배예요.'
+      : 'B의 클릭 수가 더 많지만 노출 수도 세 배예요. 노출 100회당 클릭은 A가 4회, B가 2회예요.';
+  });
+}
+</script>
+</body></html>
